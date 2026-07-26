@@ -20,7 +20,8 @@
     --line: #DCCFC2;
     --radius: 20px;
     --radius-sm: 12px;
-    --max-width: 1080px;
+    --max-width: 1440px;
+    --hero-measure: clamp(480px, 42vw, 620px);
     --shadow: 0 6px 18px rgba(53,48,44,0.08);
     --shadow-lg: 0 20px 48px rgba(53,48,44,0.18);
     --ease: cubic-bezier(0.7,0,0.2,1);
@@ -66,7 +67,7 @@
     font-weight: 600;
   }
 
-  .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+  .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px); }
 
   /* ============ LANDING INTRO ============ */
   html.scroll-locked, html.scroll-locked body{ overflow: hidden; height: 100%; }
@@ -97,8 +98,18 @@
     font-size: clamp(2.6rem, 9vw, 5rem);
     font-weight: 700;
     letter-spacing: -0.01em;
+    display: inline-flex;
+    perspective: 400px;
+  }
+  .flip-letter{
+    display: inline-block;
+    transform-origin: 50% 100%;
     opacity: 0;
-    animation: markIn 0.7s ease forwards 0.32s;
+    animation: letterFlip 0.32s ease forwards;
+  }
+  @keyframes letterFlip{
+    0%{ opacity:0; transform: rotateX(-90deg); }
+    100%{ opacity:1; transform: rotateX(0deg); }
   }
   .landing-name{
     font-family: var(--font-accent);
@@ -108,7 +119,7 @@
     letter-spacing: 0.06em;
     opacity: 0.85;
     opacity: 0;
-    animation: markIn 0.6s ease forwards 0.5s;
+    animation: markIn 0.6s ease forwards 0.15s;
   }
   @keyframes markIn{ from{ opacity:0; transform: translateY(14px);} to{ opacity:1; transform:none; } }
 
@@ -118,7 +129,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     background: none; border: none; cursor: pointer;
     opacity: 0;
-    animation: markIn 0.6s ease forwards 0.9s;
+    animation: markIn 0.6s ease forwards 3.75s;
   }
   .scroll-hint span{
     font-family: var(--font-accent); font-size: 0.72rem; font-weight: 600;
@@ -176,16 +187,34 @@
 
   /* ============ HERO ============ */
   header.hero{ padding: clamp(80px, 14vh, 120px) 0 clamp(60px, 10vh, 90px); }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .hero-photo{
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-photo img{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
   .hero-tag{ margin-bottom: 22px; }
   .hero h1{
     font-size: clamp(2.2rem, 5.2vw, 3.6rem);
     line-height: 1.2;
-    max-width: 22ch;
+    max-width: var(--hero-measure);
     text-wrap: balance;
   }
   .hero .lede{
     margin-top: 22px;
-    max-width: 40ch;
+    max-width: var(--hero-measure);
     color: var(--ink-soft);
     font-size: 1.08rem;
     text-wrap: balance;
@@ -325,7 +354,7 @@
 
   /* ============ CONTACT / FOOTER ============ */
   footer{ padding: clamp(56px,9vh,80px) 0 clamp(70px,10vh,100px); border-top: 1px solid var(--line); }
-  footer h2{ font-size: clamp(1.5rem,3vw,1.9rem); max-width: 22ch; text-wrap: balance; }
+  footer h2{ font-size: clamp(1.5rem,3vw,1.9rem); max-width: var(--hero-measure); text-wrap: balance; }
   .contact-links{ margin-top: 28px; display:flex; flex-wrap:wrap; gap: 16px; }
   .foot-note{ margin-top: 56px; font-size: 0.8rem; color: var(--ink-soft); }
 
@@ -333,6 +362,8 @@
   @media (max-width: 960px){
     .hero-stats{ grid-template-columns: repeat(2, 1fr); }
     .hero-stat:nth-child(3){ border-left:none; }
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-photo{ order: -1; max-width: 220px; margin: 0 auto 8px; }
   }
   @media (max-width: 780px){
     .about-row{ grid-template-columns: 1fr; gap: 8px; }
@@ -356,7 +387,9 @@
 
 <div class="landing-intro" id="landingIntro" aria-hidden="true">
   <span class="landing-eyebrow">Project Manager</span>
-  <span class="landing-title">Portfolio</span>
+  <span class="landing-title" aria-label="Portfolio">
+    <span class="flip-letter" style="animation-delay:0.40s">P</span><span class="flip-letter" style="animation-delay:0.72s">o</span><span class="flip-letter" style="animation-delay:1.04s">r</span><span class="flip-letter" style="animation-delay:1.36s">t</span><span class="flip-letter" style="animation-delay:1.68s">f</span><span class="flip-letter" style="animation-delay:2.00s">o</span><span class="flip-letter" style="animation-delay:2.32s">l</span><span class="flip-letter" style="animation-delay:2.64s">i</span><span class="flip-letter" style="animation-delay:2.96s">o</span>
+  </span>
   <span class="landing-name">Jim Liu</span>
   <button class="scroll-hint" id="scrollHint" type="button" aria-label="向下捲動進入作品集">
     <span>Scroll</span>
@@ -378,12 +411,19 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-tag eyebrow reveal">PROJECT MANAGER · 12+ 年跨產業專案管理經驗</div>
-    <h1 class="reveal">在複雜系統與多方協作之間，理出清晰的秩序</h1>
-    <p class="lede reveal">
-      從零售、餐飲到智慧物流，我主導產品從需求釐清、系統整合到上線維運的全流程；
-      擅長把混亂的多方協作、遺留系統與模糊需求，轉譯成可執行的計畫與可驗證的結果。
-    </p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-tag eyebrow reveal">PROJECT MANAGER · 12+ 年跨產業專案管理經驗</div>
+        <h1 class="reveal">在複雜系統與多方協作之間，理出清晰的秩序</h1>
+        <p class="lede reveal">
+          從零售、餐飲到智慧物流，我主導產品從需求釐清、系統整合到上線維運的全流程；
+          擅長把混亂的多方協作、遺留系統與模糊需求，轉譯成可執行的計畫與可驗證的結果。
+        </p>
+      </div>
+      <div class="hero-photo reveal">
+        <img src="images/jim-portrait.jpg" alt="劉建明 Jim Liu">
+      </div>
+    </div>
     <div class="hero-stats reveal">
       <div class="hero-stat"><span class="num">12+</span><div class="label">年專案管理經驗</div></div>
       <div class="hero-stat"><span class="num">4</span><div class="label">個核心案例</div></div>
